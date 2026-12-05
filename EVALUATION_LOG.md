@@ -219,3 +219,19 @@ Capturas revisadas con Chrome headless: landing completa en escritorio y movil, 
 1. **Build en host:** el `node_modules` montado en el contenedor carecia del binario Linux de `vite-plus`, por lo que `npm run build` se ejecuto con Node en el host. El resultado compilado se valido contra las vistas servidas por Docker.
 2. **Correccion de prueba:** el helper `fechaHabilProxima()` descartaba el retorno de `CarbonImmutable::addDay()`, lo que la version actual de Carbon reporta como error. Se corrigio asignando el resultado; la suite volvio a 35/35.
 3. **Assets ignorados:** `public/build` no se versiona. Un clon nuevo requiere `npm install && npm run build` antes de visualizar el diseno final.
+
+---
+
+## Compuerta de Publicacion - Repositorio GitHub
+
+- **Fecha:** 2026-12-04
+- **Roles participantes:** Arquitecto de Software e Infraestructura DevOps, Ingeniero de QA (Gatekeeper), Documentador Tecnico y Academico.
+- **Estado:** COMPLETADA.
+
+| Verificacion | Comando / Evidencia | Resultado |
+|---|---|---|
+| Escaneo de secretos | `git grep --cached` sobre patrones de tokens, claves privadas y `APP_KEY` | 0 coincidencias |
+| Auditoria del indice | Revision de rutas preparadas para el commit inicial | 178 archivos; sin `.env`, `vendor/`, `node_modules/`, `public/build/` ni `database.sqlite` |
+| Push inicial | `git push -u origin main` | Rama `main` publicada y sincronizada |
+| Verificacion remota | `git ls-tree -r origin/main` | 178 archivos; 0 rutas prohibidas |
+| Acceso publico | `GET https://github.com/AlbertsH13/barberia-citas` | HTTP 200 |

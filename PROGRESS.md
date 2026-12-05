@@ -108,3 +108,12 @@ Control de avance bajo el protocolo Harness Engineering. Ninguna fase puede marc
 - [ ] Actualizar y cerrar `docs/02_ARQUITECTURA_Y_BD.md`, `docs/03_PLAN_DE_PRUEBAS.md`, `docs/04_DOCUMENTACION_ACADEMICA.md`, `PROGRESS.md` y `EVALUATION_LOG.md`.
 
 **Compuerta Fase 5:** Aprobacion final de QA Gatekeeper con cero fallos y documentacion academica sincronizada al 100%.
+
+---
+
+## Publicacion del Repositorio (2026-12-04)
+
+- [x] Extension de `.gitignore` para excluir `.env.*` (con excepcion de `.env.example`), `database/database.sqlite`, `.DS_Store` y `Thumbs.db`.
+- [x] `README.md` actualizado con la URL real de clonado del repositorio publico.
+- [x] Publicacion en `https://github.com/AlbertsH13/barberia-citas` (rama `main`).
+- [x] Verificacion del arbol remoto: 178 archivos versionados, sin `.env`, `vendor/`, `node_modules/`, `public/build/` ni artefactos de `storage/`.
